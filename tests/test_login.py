@@ -1,29 +1,20 @@
 import os
 
-import pytest
-
 from pages.login_page import LoginPage
 
+#VALID_EMAIL = os.getenv("ILCARRO_EMAIL")
+#VALID_PASSWORD = os.getenv("ILCARRO_PASSWORD")
+VALID_EMAIL = "Migel.test@gmail.com"
+VALID_PASSWORD = "Test1234$"
 
-@pytest.fixture
-def login_credentials():
-    email = os.getenv("ILCARRO_EMAIL")
-    password = os.getenv("ILCARRO_PASSWORD")
-
-    # email = os.getenv("Migel.test@gmail.com")
-    # password = os.getenv("Test1234$")
-    if not email or not password:
-        pytest.skip("Set ILCARRO_EMAIL and ILCARRO_PASSWORD for an existing IlCarro account")
-    return email, password
-
-
-def test_login_success(login_credentials, driver):
-    email, password = login_credentials
+def test_login_success(driver):
     login_page = LoginPage(driver)
-
     login_page.open_login_form()
-    login_page.fill_email(email)
-    login_page.fill_password(password)
+    login_page.fill_email(VALID_EMAIL)
+    login_page.fill_password(VALID_PASSWORD)
     login_page.submit_login()
+    login_page.confirm_login()
 
-    assert login_page.is_sign_out_visible(), "Log out should be visible after login"
+    assert login_page.is_log_out(), "Log out should be visible after login"
+
+
